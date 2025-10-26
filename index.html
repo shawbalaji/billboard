@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Prachar</title>
+<link href="./LOGO/Prachar.png" rel="icon" type="image/png"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" referrerpolicy="no-referrer" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3F72AF",
+                        "primary-focus": "#35639a",
+                        "primary-content": "#F9F7F7",
+                        "secondary": "#DBE2EF",
+                        "secondary-focus": "#c4cddb",
+                        "secondary-content": "#112D4E",
+                        "accent": "#112D4E",
+                        "accent-focus": "#0a1a2c",
+                        "accent-content": "#F9F7F7",
+                        "neutral": "#3d4451",
+                        "neutral-focus": "#2a2e37",
+                        "neutral-content": "#ffffff",
+                        "base-100": "#F9F7F7",
+                        "base-200": "#DBE2EF",
+                        "base-300": "#b6c3d9",
+                        "base-content": "#112D4E",
+                        "info": "#2094f3",
+                        "success": "#009485",
+                        "warning": "#ff9900",
+                        "error": "#ff5724",
+                        "background-light": "#F9F7F7",
+                        "background-dark": "#112D4E",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1.25rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': {
+                                opacity: '0',
+                                transform: 'translateY(30px)'
+                            },
+                            '100%': {
+                                opacity: '1',
+                                transform: 'translateY(0)'
+                            },
+                        },
+                        ripple: {
+                            '0%': {
+                                transform: 'scale(0)',
+                                opacity: '0.2'
+                            },
+                            '100%': {
+                                transform: 'scale(4)',
+                                opacity: '0'
+                            }
+                        },
+                        countUp: {
+                            '0%': {
+                                content: '0'
+                            },
+                            '100%': {
+                                content: 'attr(data-target)'
+                            }
+                        },
+                        marquee: {
+                            '0%': {
+                                transform: 'translateX(0)'
+                            },
+                            '100%': {
+                                transform: 'translateX(-100%)'
+                            }
+                        },
+                        shine: {
+                            '0%': {
+                                backgroundPosition: '-200% 0'
+                            },
+                            '100%': {
+                                backgroundPosition: '200% 0'
+                            }
+                        },
+                        noise: {
+                            '0%, 100%': {
+                                backgroundPosition: '0 0'
+                            },
+                            '10%': {
+                                backgroundPosition: '10px 10px'
+                            },
+                            '20%': {
+                                backgroundPosition: '-10px -10px'
+                            },
+                            '30%': {
+                                backgroundPosition: '15px -15px'
+                            },
+                            '40%': {
+                                backgroundPosition: '-15px 15px'
+                            },
+                            '50%': {
+                                backgroundPosition: '-10px 10px'
+                            },
+                            '60%': {
+                                backgroundPosition: '10px -10px'
+                            },
+                            '70%': {
+                                backgroundPosition: '0 15px'
+                            },
+                            '80%': {
+                                backgroundPosition: '0 -15px'
+                            },
+                            '90%': {
+                                backgroundPosition: '10px 0'
+                            },
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'ripple': 'ripple 0.6s linear forwards',
+                        'count-up': 'countUp 2s ease-out forwards',
+                        'marquee': 'marquee 40s linear infinite',
+                        'shine': 'shine 3s infinite linear',
+                        'noise': 'noise 1s steps(2) infinite'
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .pattern-bg {
+            background-image: radial-gradient(circle, rgba(63, 114, 175, 0.05) 1px, transparent 1px);
+            background-size: 1rem 1rem;
+        }
+        .dark .pattern-bg {
+            background-image: radial-gradient(circle, rgba(219, 226, 239, 0.1) 1px, transparent 1px);
+        }
+        .grain-overlay {
+            position: relative;
+        }
+        .grain-overlay::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: 0;
+            animation: noise 2s steps(2, start) infinite;
+        }
+        .dark .grain-overlay::after {
+            opacity: 0.07;
+        }
+        .tooltip {
+            position: relative;
+        }
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: auto;
+            white-space: nowrap;
+            background-color: #112D4E;
+            color: #F9F7F7;
+            text-align: center;
+            border-radius: 0.375rem;
+            padding: 0.5rem 1rem;
+            position: absolute;
+            z-index: 1;
+            bottom: 130%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        .btn-ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-ripple::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            background-image: radial-gradient(circle, currentColor 10%, transparent 10.01%);
+            background-repeat: no-repeat;
+            background-position: 50%;
+            transform: scale(10, 10);
+            opacity: 0;
+            transition: transform .3s, opacity 1s;
+        }
+        .btn-ripple:active::after {
+            transform: scale(0, 0);
+            opacity: .1;
+            transition: 0s;
+        }
+        .scroll-animate {
+            opacity: 0;
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            transform: translateY(30px);
+        }
+        .scroll-animate.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .shiny-text {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 5s infinite linear;
+        }
+        .dark .shiny-text {
+            background: linear-gradient(90deg, transparent, rgba(63, 114, 175, 0.8), transparent);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 5s infinite linear;
+        }
+        .mirror-bg {
+            position: relative;
+            overflow: hidden;
+        }
+        .mirror-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: inherit;
+            filter: blur(10px) brightness(0.8);
+            z-index: -1;
+            transform: scaleY(-1) translateY(80%);
+            opacity: 0.15;
+        }
+        .dark .mirror-bg::before {
+            filter: blur(15px) brightness(0.6);
+            opacity: 0.2;
+        }
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }.glassmorphism-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .dark .glassmorphism-card {
+            background: rgba(219, 226, 239, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .neumorphism-light {
+            box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
+        }
+        .neumorphism-dark {
+            box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.25), -4px -4px 8px rgba(255, 255, 255, 0.08);
+        }.stagger-container .stagger-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-base-content dark:text-base-100 selection:bg-primary selection:text-primary-content">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden" id="main-content">
+<header class="fixed top-0 z-50 flex w-full items-center justify-between whitespace-nowrap px-4 sm:px-6 py-4 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-xl shadow-md">
+<div class="flex items-center gap-3 text-accent dark:text-primary-content">
+<a class="flex items-center gap-3" href="#">
+<div class="size-10">
+    <img src="./LOGO/Prachar.png" alt="Prachar Logo" class="h-full w-full object-contain">
+</div>
+<h2 class="text-3xl font-bold leading-tight tracking-[-0.015em]">Prachar</h2>
+</a>
+</div>
+<div class="hidden md:flex flex-1 justify-end items-center gap-8">
+<nav class="flex items-center gap-8">
+<a class="text-base font-medium leading-normal text-accent dark:text-primary-content hover:text-primary dark:hover:text-primary transition-colors" href="#">About</a>
+<a class="text-base font-medium leading-normal text-accent dark:text-primary-content hover:text-primary dark:hover:text-primary transition-colors" href="#">Services</a>
+<a class="text-base font-medium leading-normal text-accent dark:text-primary-content hover:text-primary dark:hover:text-primary transition-colors" href="#">Work</a>
+<a class="text-base font-medium leading-normal text-accent dark:text-primary-content hover:text-primary dark:hover:text-primary transition-colors" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-4 ml-4">
+<a aria-label="Facebook" class="text-accent dark:text-primary-content hover:text-primary dark:hover:text-primary transition-colors" href="#"><i class="fab fa-facebook-f"></i></a>
+<a aria-label="Twitter" class="text-accent dark:text-primary-content hover:text-primary dark:hover:text-primary transition-colors" href="#"><i class="fab fa-twitter"></i></a>
+<a aria-label="Instagram" class="text-accent dark:text-primary-content hover:text-primary dark:hover:text-primary transition-colors" href="#"><i class="fab fa-instagram"></i></a>
+</div>
+<button class="btn-ripple flex min-w-[100px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-11 px-6 bg-primary text-primary-content text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary-focus transition-all duration-300 ease-in-out transform hover:scale-105 shadow-lg shadow-primary/30">
+<span class="truncate">Book Now</span>
+</button>
+</div>
+<button aria-label="Open menu" class="md:hidden flex items-center justify-center size-10 rounded-full hover:bg-base-200 dark:hover:bg-accent/50 transition-colors">
+<span class="material-symbols-outlined text-accent dark:text-primary-content"> menu </span>
+</button>
+</header>
+<div class="layout-container flex h-full grow flex-col pt-20">
+<div class="flex flex-1 justify-center">
+<div class="layout-content-container flex flex-col max-w-full flex-1">
+<div class="w-full">
+<div class="@[480px]:p-0 relative">
+<div class="absolute inset-0 bg-gradient-to-b from-accent/70 to-accent/90"></div>
+<div class="parallax-bg min-h-[calc(100vh-80px)]" data-alt="A modern, sleek digital billboard at night in an urban setting with a blue opacity overlay." style='background-image: url("./New+York+Billboard+Advertising.webp");'>
+<div class="relative z-10 flex min-h-[calc(100vh-80px)] flex-col items-center justify-center gap-8 p-6 scroll-animate">
+<div class="flex max-w-4xl flex-col gap-6 text-center animate-fade-in-up">
+<h1 class="@[480px]:text-8xl @[480px]:font-black @[480px]:leading-tight @[480px]:tracking-[-0.033em] text-7xl font-black leading-tight tracking-[-0.033em] text-primary-content"> Own the Streets of Bihar</h1>
+<h2 class="@[480px]:text-2xl @[480px]:font-normal @[480px]:leading-relaxed mx-auto max-w-3xl text-xl font-normal leading-relaxed text-primary-content/90"> We transform your vision into a vibrant digital reality. Prachar puts your brand on Bihar's most valuable LED screens and billboards. </h2>
+</div>
+<button class="btn-ripple flex h-14 min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full bg-primary px-8 text-lg font-bold leading-normal tracking-[0.015em] text-primary-content shadow-lg shadow-primary/30 transition-transform duration-300 ease-in-out hover:scale-105 hover:bg-primary-focus">
+<span class="truncate">Get a Free Consultation</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 pattern-bg scroll-animate">
+<div class="max-w-7xl mx-auto grid grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-16">
+<div class="flex flex-col gap-6">
+<h2 class="text-5xl font-black leading-tight tracking-[-0.033em] text-accent dark:text-primary-content md:text-6xl">About Prachar</h2>
+<div class="flex flex-col gap-4 text-xl font-normal leading-relaxed text-base-content/80 dark:text-base-100/80">
+<br>
+<p>In the heart of Bihar, where tradition meets transformation, Prachar was born in 2020. Founded by <strong class="font-semibold text-accent/90 dark:text-primary-content/90">Harsh Kumar</strong>, it was more than a business—it was a vision to redefine our urban landscapes and make local businesses more visible.</p>
+<br>
+<p>Today, we are Bihar’s premier Digital Out-of-Home (DOOH) network. We combine prime digital and static billboard inventory with dedicated on-ground teams in Patna, Gaya, and Muzaffarpur. We aren't just an agency; we are your brand guardians, ensuring your message makes a real-world impact.</p>
+</div>
+</div>
+<div class="h-full w-full">
+<img alt="A professional in a suit, representing Prachar's expertise" class="h-full w-full rounded-2xl object-cover shadow-2xl" src="./Harsh.jpeg"/>
+</div>
+</div>
+</div>
+<div class="py-16 md:py-24 scroll-animate grain-overlay">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-10 text-center">
+<h2 class="@[480px]:text-5xl @[480px]:font-black @[480px]:leading-tight @[480px]:tracking-[-0.033em] max-w-[800px] text-5xl font-black leading-tight tracking-[-0.033em] text-accent dark:text-primary-content">Brands that love our billboards</h2>
+<div class="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_20%,white_80%,transparent)] group">
+<div class="flex animate-marquee group-hover:[animation-play-state:paused]">
+<div class="flex min-w-full shrink-0 items-center justify-around">
+<div class="tooltip mx-8">
+<img alt="Brand A" class="h-20 w-auto object-contain transition-all duration-300 filter grayscale hover:grayscale-0" loading="lazy" src="./LOGO/Apollo Pharmacy_idtBhBiiW5_0.png"/>
+<span class="tooltip-text">Bihar Industries</span>
+</div>
+<div class="tooltip mx-8">
+<img alt="Brand B" class="h-20 w-auto object-contain transition-all duration-300 filter grayscale hover:grayscale-0" loading="lazy" src="./LOGO/Bank of Baroda_ido8WMeX5h_1.png"/>
+<span class="tooltip-text">Patna Textiles</span>
+</div>
+<div class="tooltip mx-8">
+<img alt="Brand C" class="h-20 w-auto object-contain transition-all duration-300 filter grayscale hover:grayscale-0" loading="lazy" src="./LOGO/Croma_idpW4Nsf-e_1.png"/>
+<span class="tooltip-text">Gaya Foods</span>
+</div>
+<div class="tooltip mx-8">
+<img alt="Brand D" class="h-20 w-auto object-contain transition-all duration-300 filter grayscale hover:grayscale-0" loading="lazy" src="./LOGO/Fabindia_idBXTIWSmr_0.png"/>
+<span class="tooltip-text">Mithila Crafts</span>
+</div>
+<div class="tooltip mx-8">
+<img alt="Brand E" class="h-20 w-auto object-contain transition-all duration-300 filter grayscale hover:grayscale-0" loading="lazy" src="./LOGO/H&M_idRRnRl3eG_1.png"/>
+<span class="tooltip-text">Bihar Steel</span>
+</div>
+<div class="tooltip mx-8">
+<img alt="Brand F" class="h-20 w-auto object-contain transition-all duration-300 filter grayscale hover:grayscale-0" loading="lazy" src="./LOGO/PW.png"/>
+<span class="tooltip-text">Magadh Motors</span>
+</div>
+<div class="tooltip mx-8">
+<img alt="Brand G" class="h-20 w-auto object-contain transition-all duration-300 filter grayscale hover:grayscale-0" loading="lazy" src="./LOGO/Apollo Pharmacy_idtBhBiiW5_0.png"/>
+<span class="tooltip-text">Nalanda Tech</span>
+</div>
+</div>
+<div aria-hidden="true" class="flex min-w-full shrink-0 items-center justify-around">
+<div class="tooltip mx-8">
+<img alt="Bihar Industries" class="h-20 w-auto object-contain transition-all duration-300 filter grayscale hover:grayscale-0" loading="lazy" src="./LOGO/Bank of Baroda_ido8WMeX5h_1.png"/>
+<span class="tooltip-text">Bihar Industries</span>
+</div>
+<div class="tooltip mx-8">
+<img alt="Patna Textiles" class="h-20 w-auto object-contain transition-all duration-300 filter grayscale hover:grayscale-0" loading="lazy" src="./LOGO/Croma_idpW4Nsf-e_1.png"/>
+<span class="tooltip-text">Patna Textiles</span>
+</div>
+<div class="tooltip mx-8">
+<img alt="Gaya Foods" class="h-20 w-auto object-contain transition-all duration-300 filter grayscale hover:grayscale-0" loading="lazy" src="./LOGO/Fabindia_idBXTIWSmr_0.png"/>
+<span class="tooltip-text">Gaya Foods</span>
+</div>
+<div class="tooltip mx-8">
+<img alt="Mithila Crafts" class="h-20 w-auto object-contain transition-all duration-300 filter grayscale hover:grayscale-0" loading="lazy" src="./LOGO/H&M_idRRnRl3eG_1.png"/>
+<span class="tooltip-text">Mithila Crafts</span>
+</div>
+<div class="tooltip mx-8">
+<img alt="Bihar Steel" class="h-20 w-auto object-contain transition-all duration-300 filter grayscale hover:grayscale-0" loading="lazy" src="./LOGO/PW.png"/>
+<span class="tooltip-text">Bihar Steel</span>
+</div>
+<div class="tooltip mx-8">
+<img alt="Magadh Motors" class="h-20 w-auto object-contain transition-all duration-300 filter grayscale hover:grayscale-0" loading="lazy" src="./LOGO/Apollo Pharmacy_idtBhBiiW5_0.png"/>
+<span class="tooltip-text">Magadh Motors</span>
+</div>
+<div class="tooltip mx-8">
+<img alt="Nalanda Tech" class="h-20 w-auto object-contain transition-all duration-300 filter grayscale hover:grayscale-0" loading="lazy" src="./LOGO/Bank of Baroda_ido8WMeX5h_1.png"/>
+<span class="tooltip-text">Nalanda Tech</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex w-full flex-col gap-12 py-16 @container md:py-24 bg-secondary/30 dark:bg-accent/20 scroll-animate mirror-bg">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+<div class="flex flex-col items-center gap-4 text-center">
+<h2 class="@[480px]:text-5xl @[480px]:font-black @[480px]:leading-tight @[480px]:tracking-[-0.033em] max-w-[800px] text-5xl font-black leading-tight tracking-[-0.033em] text-accent dark:text-primary-content"> Why Choose Us? </h2>
+<p class="max-w-[800px] text-xl font-normal leading-relaxed text-base-content/80 dark:text-base-100/80"> Our DOOH solutions offer unparalleled flexibility, engagement, and impact. </p>
+</div>
+<div class="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+<div class="flex flex-1 flex-col items-center gap-6 rounded-2xl border border-secondary bg-base-100 p-8 text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl dark:border-accent/40 dark:bg-accent/30 dark:hover:bg-accent/40 dark:hover:shadow-primary/10 shadow-lg shadow-black/5">
+<div class="text-6xl text-primary">
+<span class="material-symbols-outlined !text-5xl"> play_circle </span>
+</div>
+<div class="flex flex-col gap-3">
+<h3 class="text-2xl font-bold leading-tight text-accent dark:text-primary-content">Prime Visibility</h3>
+<p class="text-lg font-normal leading-relaxed text-base-content/70 dark:text-base-100/70">We own high-traffic digital and static sites at iconic locations like Gandhi Maidan, Bailey Road, and Patna Junction.</p>
+</div>
+</div>
+<div class="flex flex-1 flex-col items-center gap-6 rounded-2xl border border-secondary bg-base-100 p-8 text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl dark:border-accent/40 dark:bg-accent/30 dark:hover:bg-accent/40 dark:hover:shadow-primary/10 shadow-lg shadow-black/5">
+<div class="text-6xl text-primary">
+<span class="material-symbols-outlined !text-5xl"> bar_chart_4_bars </span>
+</div>
+<div class="flex flex-col gap-3">
+<h3 class="text-2xl font-bold leading-tight text-accent dark:text-primary-content">Dynamic & Flexible</h3>
+<p class="text-lg font-normal leading-relaxed text-base-content/70 dark:text-base-100/70">From festival-ready packages to real-time campaign updates, our digital network gives you unparalleled control.</p>
+</div>
+</div>
+<div class="flex flex-1 flex-col items-center gap-6 rounded-2xl border border-secondary bg-base-100 p-8 text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl dark:border-accent/40 dark:bg-accent/30 dark:hover:bg-accent/40 dark:hover:shadow-primary/10 shadow-lg shadow-black/5">
+<div class="text-6xl text-primary">
+<span class="material-symbols-outlined !text-5xl"> location_on </span>
+</div>
+<div class="flex flex-col gap-3">
+<h3 class="text-2xl font-bold leading-tight text-accent dark:text-primary-content">Neighborhood Targeting</h3>
+<p class="text-lg font-normal leading-relaxed text-base-content/70 dark:text-base-100/70">Go beyond mass-market. We place your ads exactly where your customers shop, travel, and live.</p>
+</div>
+</div>
+<div class="flex flex-1 flex-col items-center gap-6 rounded-2xl border border-secondary bg-base-100 p-8 text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl dark:border-accent/40 dark:bg-accent/30 dark:hover:bg-accent/40 dark:hover:shadow-primary/10 shadow-lg shadow-black/5">
+<div class="text-6xl text-primary">
+<span class="material-symbols-outlined !text-5xl"> groups </span>
+</div>
+<div class="flex flex-col gap-3">
+<h3 class="text-2xl font-bold leading-tight text-accent dark:text-primary-content">Local Expertise</h3>
+<p class="text-lg font-normal leading-relaxed text-base-content/70 dark:text-base-100/70">Our Bihar-based teams ensure flawless installation, rapid content changes, and live monitoring. No guesswork, just results.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center scroll-animate grain-overlay py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col items-center gap-10 w-full">
+        <h2 class="text-5xl font-black leading-tight tracking-[-0.033em] text-accent dark:text-primary-content text-center">Our Campaigns</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full stagger-container">
+
+            <div class="stagger-item group relative flex flex-col overflow-hidden rounded-2xl bg-base-100/70 dark:bg-accent/30 backdrop-blur-sm transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 dark:shadow-lg dark:shadow-black/20 dark:hover:shadow-primary/10 shadow-xl shadow-black/10">
+                <video class="aspect-[4/3.5] w-full object-cover transition-transform duration-500 group-hover:scale-105" autoplay loop muted playsinline aria-hidden="true">
+                    
+                    <source src="./vid/Bouring Road , BIHAR(Patna).mp4" type="video/mp4">
+                    
+                    A brightly lit digital billboard in Patna showcasing a promotion for a local electronics store at night.
+                </video>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-bold leading-normal text-accent dark:text-primary-content">Patna City Center</h3>
+                    <p class="mt-2 text-base font-normal leading-relaxed text-base-content/70 dark:text-base-100/70">Retail campaign boosting footfall by 40%.</p>
+                </div>
+            </div>
+
+            <div class="stagger-item group relative flex flex-col overflow-hidden rounded-2xl bg-base-100/70 dark:bg-accent/30 backdrop-blur-sm transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 dark:shadow-lg dark:shadow-black/20 dark:hover:shadow-primary/10 shadow-xl shadow-black/10">
+                <video class="aspect-[4/3.5] w-full object-cover transition-transform duration-500 group-hover:scale-105" autoplay loop muted playsinline aria-hidden="true">
+                    
+                    <source src="./vid/Lok Nayak , BIHAR(Patna).mp4" type="video/mp4">
+                    
+                    A DOOH screen near Gaya Junction displaying a dynamic video advertisement for a new smartphone model.
+                </video>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-bold leading-normal text-accent dark:text-primary-content">Gaya Junction</h3>
+                    <p class="mt-2 text-base font-normal leading-relaxed text-base-content/70 dark:text-base-100/70">Viral video ad for a new smartphone launch.</p>
+                </div>
+            </div>
+
+            <div class="stagger-item group relative flex flex-col overflow-hidden rounded-2xl bg-base-100/70 dark:bg-accent/30 backdrop-blur-sm transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 dark:shadow-lg dark:shadow-black/20 dark:hover:shadow-primary/10 shadow-xl shadow-black/10">
+                <video class="aspect-[4/3.5] w-full object-cover transition-transform duration-500 group-hover:scale-105" autoplay loop muted playsinline aria-hidden="true">
+                    
+                    <source src="./vid/Patna One Plaza , BIHAR(Patna).mp4" type="video/mp4">
+                    
+                    A festive digital billboard campaign on Muzaffarpur High Street, glowing with vibrant colors and animations.
+                </video>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-bold leading-normal text-accent dark:text-primary-content">Muzaffarpur High Street</h3>
+                    <p class="mt-2 text-base font-normal leading-relaxed text-base-content/70 dark:text-base-1S00/70">Record-breaking sales with a festive campaign.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-center">
+            <button class="btn-ripple flex min-w-[150px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-8 bg-primary text-primary-content text-lg font-bold leading-normal tracking-[0.015em] hover:bg-primary-focus transition-all duration-300 ease-in-out transform hover:scale-105 shadow-lg shadow-primary/30">
+                <span class="truncate">View More Work</span>
+            </button>
+        </div>
+        
+    </div>
+</div>
+<div class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 scroll-animate grain-overlay bg-secondary/20 dark:bg-accent/10">
+<div class="max-w-7xl mx-auto flex flex-col items-center gap-10 text-center">
+<h2 class="@[480px]:text-5xl @[480px]:font-black @[480px]:leading-tight @[480px]:tracking-[-0.033em] max-w-[800px] text-5xl font-black leading-tight tracking-[-0.033em] text-accent dark:text-primary-content">Measurable Impact</h2>
+<p class="max-w-[800px] text-xl font-normal leading-relaxed text-base-content/80 dark:text-base-100/80">Data-driven results that speak for themselves.</p>
+<div class="mt-4 grid w-full grid-cols-1 gap-8 md:grid-cols-3 stagger-container">
+<div class="stagger-item group flex flex-col items-center rounded-2xl p-10 backdrop-blur-sm transition-all duration-300 hover:shadow-2xl dark:hover:shadow-primary/10 hover:-translate-y-2 glassmorphism-card neumorphism-light dark:neumorphism-dark">
+<p class="text-7xl font-bold text-primary dynamic-counter transition-transform duration-100 ease-in-out group-hover:scale-110" data-target="105">0</p>
+<p class="mt-4 text-xl font-semibold text-accent dark:text-primary-content">Revenue Growth %</p>
+</div>
+<div class="stagger-item group flex flex-col items-center rounded-2xl p-10 backdrop-blur-sm transition-all duration-300 hover:shadow-2xl dark:hover:shadow-primary/10 hover:-translate-y-2 glassmorphism-card neumorphism-light dark:neumorphism-dark">
+<p class="text-7xl font-bold text-primary dynamic-counter transition-transform duration-100 ease-in-out group-hover:scale-110" data-target="40">0</p>
+<p class="mt-4 text-xl font-semibold text-accent dark:text-primary-content">Marketing ROI %</p>
+</div>
+<div class="stagger-item group flex flex-col items-center rounded-2xl p-10 backdrop-blur-sm transition-all duration-300 hover:shadow-2xl dark:hover:shadow-primary/10 hover:-translate-y-2 glassmorphism-card neumorphism-light dark:neumorphism-dark">
+<p class="text-7xl font-bold text-primary dynamic-counter transition-transform duration-100 ease-in-out group-hover:scale-110" data-target="120">0</p>
+<p class="mt-4 text-xl font-semibold text-accent dark:text-primary-content">Increase in Sales %</p>
+</div>
+</div>
+</div>
+</div>
+<div class="py-16 md:py-24 scroll-animate grain-overlay">
+<div class="max-w-7xl mx-auto flex flex-col items-center gap-10 px-4 sm:px-6 lg:px-8 text-center">
+<h2 class="@[480px]:text-5xl @[480px]:font-black @[480px]:leading-tight @[480px]:tracking-[-0.033em] max-w-[800px] text-5xl font-black leading-tight tracking-[-0.033em] text-accent dark:text-primary-content">What Our Clients Say</h2>
+<div class="mt-2 grid grid-cols-1 gap-8 lg:grid-cols-3 stagger-container">
+<div class="stagger-item flex flex-col items-center justify-center gap-6 rounded-2xl p-8 shadow-lg dark:shadow-black/25 glassmorphism-card">
+<p class="text-lg font-normal leading-relaxed text-base-content/70 dark:text-base-100/70">"Prachar's dynamic billboards have significantly boosted our brand visibility. Real-time content change is a game-changer."</p>
+<div class="mt-4 flex items-center gap-4">
+<img alt="Bihar Retail Co. logo" class="h-14 w-14 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_k9Yy_Rv4DmdoSVzCHA0Qpl01n3glq3YR45zh0V63Ty5Wy2YMtUzBssYxM4djNEApun16Lky5k4ndPS_b1ckakv_8CglQ2rec2RmF8vwOD1IoXoK9MGEdc0iPDf2ygflo_5q5fSKnEtgOfxcr7QSyHB7NEz_vN9dO50FNCuE78-QhFp_xZy1soG85UyAC8honOk3iTRXz-zESeqflM_zjY1rt6Az45LiTFuAksc93AgWsBvZ5_cSm5xafJuTZnKdQN8pL3Qt-HBkJ"/>
+<div class="text-left">
+<p class="text-lg font-bold text-accent dark:text-primary-content">Amit Kumar</p>
+<p class="text-base text-base-content/60 dark:text-base-100/60">Marketing Head, Bihar Retail Co.</p>
+</div>
+</div>
+</div>
+<div class="stagger-item flex flex-col items-center justify-center gap-6 rounded-2xl p-8 shadow-lg dark:shadow-black/25 glassmorphism-card">
+<p class="text-lg font-normal leading-relaxed text-base-content/70 dark:text-base-100/70">"Targeted advertising allowed us to reach our demographic with incredible precision. We saw a direct increase in sales."</p>
+<div class="mt-4 flex items-center gap-4">
+<img alt="Patna Eateries logo" class="h-14 w-14 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAI1b7CTYVWByhLuZU6NzRWOYJ0fEaLyCb0B9D7wCyICIvBRf2B2bUtSGBPxwJP1sWr1ANOJPIQDfU8TAZJIEYEfNncsly_nAVplWK09YjngB01-H2xALaH5dbz-XFYY5-HSMQuZhSYdX3jeVyN4DU-F8KJArfHLv0mxXjYhCwrsvHVFwqbueREx0MPAeX2i5pNplpko8_LeMljcrddI8l0ib2vjR4UjxVJ10VWaH9dzVgsqUVu-XyYCYCoKa2XIYtsOk12UEslYIRi"/>
+<div class="text-left">
+<p class="text-lg font-bold text-accent dark:text-primary-content">Priya Sharma</p>
+<p class="text-base text-base-content/60 dark:text-base-100/60">Owner, Patna Eateries</p>
+</div>
+</div>
+</div>
+<div class="stagger-item flex flex-col items-center justify-center gap-6 rounded-2xl p-8 shadow-lg dark:shadow-black/25 glassmorphism-card">
+<p class="text-lg font-normal leading-relaxed text-base-content/70 dark:text-base-100/70">"Working with Prachar was seamless. The analytics provided valuable insights into our campaign's effectiveness."</p>
+<div class="mt-4 flex items-center gap-4">
+<img alt="Gaya Tech Solutions logo" class="h-14 w-14 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpFe1squKIy1-5eyyaBFjhQS8D-Ga5XIC5hYnwzRRMlE-4oN81rGCGx6jgloqmn-nqnrlMquhabJLxIf3rnUG7aa1VOxyAuywa0rCQF2F7f6MKddjpPRoSShK_Mb1wTFZ0wuyNu5FUVwbZhGqDQBdCNDWug6hX3SxYvH8IiH_5t6nX9o9cv4Qbwf34T1lLeWE5yNESYyNio3_MWjCY4PVpbPgfUNL2m8I5qCnWDQBUh6pP5a0ZLtaY3kvq-IQ-xwLwiBYdbO2CAWsx"/>
+<div class="text-left">
+<p class="text-lg font-bold text-accent dark:text-primary-content">Rajesh Singh</p>
+<p class="text-base text-base-content/60 dark:text-base-100/60">CEO, Gaya Tech Solutions</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="my-16 md:my-24 mx-4 sm:mx-6 lg:mx-8 rounded-2xl bg-gradient-to-r from-primary to-accent p-10 dark:from-primary/80 dark:to-accent/80 sm:p-16 scroll-animate shadow-2xl shadow-primary/20 dark:shadow-primary/10">
+<div class="flex flex-col items-center gap-6 text-center">
+<h2 class="text-4xl font-bold tracking-tight text-primary-content sm:text-5xl">Ready to Amplify Your Brand?</h2>
+<p class="max-w-3xl text-xl leading-8 text-primary-content/90">Let's build your next campaign. Get a free consultation and see our full list of locations and pricing.</p>
+<button class="btn-ripple flex h-14 min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full bg-secondary text-accent px-8 text-lg font-bold leading-normal tracking-[0.015em] shadow-lg shadow-black/20 transition-transform duration-300 ease-in-out hover:scale-105 hover:bg-secondary-focus">
+<span class="truncate">Book Your Free Consultation</span>
+</button>
+</div>
+</div>
+<footer class="bg-secondary/30 dark:bg-accent/20 pt-16 pb-8 mirror-bg">
+<div class="max-w-7xl mx-auto flex flex-col justify-between gap-12 px-4 sm:px-6 lg:px-8 md:flex-row md:items-start">
+<div class="flex flex-col items-start gap-5">
+<a class="flex items-center gap-4 text-accent dark:text-primary-content" href="#">
+<div class="size-10">
+    <img src="./LOGO/Prachar.png" alt="Prachar Logo" class="h-full w-full object-contain">
+</div>
+<h2 class="text-3xl font-bold">Prachar</h2>
+</a>
+<p class="max-w-sm text-base text-base-content/70 dark:text-base-100/70">Revolutionizing advertising in Bihar with cutting-edge DOOH technology.</p>
+<div class="mt-2 flex items-center gap-4">
+<a aria-label="Facebook" class="text-xl text-accent transition-colors hover:text-primary dark:text-primary-content dark:hover:text-primary" href="#"><i class="fab fa-facebook-f"></i></a>
+<a aria-label="Twitter" class="text-xl text-accent transition-colors hover:text-primary dark:text-primary-content dark:hover:text-primary" href="#"><i class="fab fa-twitter"></i></a>
+<a aria-label="Instagram" class="text-xl text-accent transition-colors hover:text-primary dark:text-primary-content dark:hover:text-primary" href="#"><i class="fab fa-instagram"></i></a>
+<a aria-label="LinkedIn" class="text-xl text-accent transition-colors hover:text-primary dark:text-primary-content dark:hover:text-primary" href="#"><i class="fab fa-linkedin-in"></i></a>
+</div>
+</div>
+<div class="grid w-full grid-cols-2 gap-10 sm:grid-cols-3 md:w-auto">
+<div class="flex flex-col gap-5">
+<h3 class="text-lg font-bold text-accent dark:text-primary-content">Sitemap</h3>
+<a class="text-base text-base-content/70 transition-colors hover:text-primary dark:text-base-100/70 dark:hover:text-primary" href="#">About</a>
+<a class="text-base text-base-content/70 transition-colors hover:text-primary dark:text-base-100/70 dark:hover:text-primary" href="#">Services</a>
+<a class="text-base text-base-content/70 transition-colors hover:text-primary dark:text-base-100/70 dark:hover:text-primary" href="#">Work</a>
+</div>
+<div class="flex flex-col gap-5">
+<h3 class="text-lg font-bold text-accent dark:text-primary-content">Actions</h3>
+<a class="text-base text-base-content/70 transition-colors hover:text-primary dark:text-base-100/70 dark:hover:text-primary" href="#">Contact Us</a>
+<a class="text-base text-base-content/70 transition-colors hover:text-primary dark:text-base-100/70 dark:hover:text-primary" href="#">Book Now</a>
+</div>
+<div class="flex flex-col gap-5">
+<h3 class="text-lg font-bold text-accent dark:text-primary-content">Legal</h3>
+<a class="text-base text-base-content/70 transition-colors hover:text-primary dark:text-base-100/70 dark:hover:text-primary" href="#">Privacy Policy</a>
+<a class="text-base text-base-content/70 transition-colors hover:text-primary dark:text-base-100/70 dark:hover:text-primary" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+<div class="mt-12 border-t border-secondary/30 dark:border-accent/40 pt-8">
+<p class="text-center text-base text-base-content/70 dark:text-base-100/70">© 2024 Prachar. All rights reserved.</p>
+</div>
+</footer>
+</div>
+</div>
+</div>
+<script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const scrollAnimatedElements = document.querySelectorAll('.scroll-animate');
+            const dynamicCounters = document.querySelectorAll('.dynamic-counter');
+            const staggerContainers = document.querySelectorAll('.stagger-container');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                        if (entry.target.classList.contains('dynamic-counter')) {
+                            const counter = entry.target;
+                            if (counter.dataset.animated) return;
+                            counter.dataset.animated = true;
+                            const target = +counter.getAttribute('data-target');
+                            const duration = 2000;
+                            const stepTime = 20;
+                            const steps = duration / stepTime;
+                            const increment = target / steps;
+                            let current = 0;
+                            const timer = setInterval(() => {
+                                current += increment;
+                                if (current >= target) {
+                                    clearInterval(timer);
+                                    counter.innerText = Math.round(target);
+                                } else {
+                                    counter.innerText = Math.round(current);
+                                }
+                            }, stepTime);
+                        }
+                        if (entry.target.classList.contains('stagger-container')) {
+                            const items = entry.target.querySelectorAll('.stagger-item');
+                            items.forEach((item, index) => {
+                                setTimeout(() => {
+                                    item.style.opacity = '1';
+                                    item.style.transform = 'translateY(0)';
+                                }, index * 150); // 150ms delay between each item
+                            });
+                        }
+                        // Optionally, stop observing the element after it has been animated
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            scrollAnimatedElements.forEach(el => observer.observe(el));
+            dynamicCounters.forEach(el => observer.observe(el));
+            staggerContainers.forEach(el => observer.observe(el));
+        });
+    </script>
+</div></body></html>
